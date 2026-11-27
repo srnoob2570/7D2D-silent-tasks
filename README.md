@@ -76,6 +76,27 @@ El build usa `Assembly-CSharp.dll`, `LogLibrary.dll`, `0Harmony.dll` y los módu
 GAME_DIR="/ruta/a/7 Days To Die" ./scripts/build.sh
 ```
 
+## Releases
+
+El repositorio incluye un wizard interactivo que sigue el flujo de `.release/`:
+
+```bash
+./scripts/build.sh
+./scripts/release-wizard.sh
+```
+
+El wizard:
+
+1. Comprueba que el árbol esté limpio, que exista el DLL y que `gh` esté autenticado.
+2. Propone la siguiente versión a partir de los commits y te deja cambiarla.
+3. Genera la sección del `CHANGELOG.md` y te la enseña para aprobarla.
+4. Actualiza `SilencioTareas/ModInfo.xml`, crea el commit `chore(release): vX.Y.Z`, el tag anotado y la rama `release/vX.Y.Z`.
+5. Genera `dist/SilencioTareas-vX.Y.Z.zip`, enseña exactamente qué va a pushear y pide una última confirmación antes de publicar el release en GitHub con el ZIP adjunto.
+
+El ZIP contiene la carpeta `SilencioTareas/` en la raíz, lista para descomprimir en `Mods/`. No se commitea. El wizard no compila el DLL: ejecuta `./scripts/build.sh` antes.
+
+Necesita un remote `origin` de GitHub, `gh auth login`, Python 3 y un editor de texto (`$EDITOR`, `nano`, `vim` o `vi`). Si cancelas en la última confirmación, los comandos para terminar la publicación quedan en pantalla.
+
 ## Estructura
 
 ```text
@@ -90,9 +111,11 @@ GAME_DIR="/ruta/a/7 Days To Die" ./scripts/build.sh
 ├── scripts/
 │   ├── build.sh
 │   ├── install.sh
+│   ├── release-wizard.sh
 │   └── test.sh
 ├── tests/
 │   └── SoundFilterTests.cs
+├── .release/                # convenciones del flujo de release
 ├── CHANGELOG.md
 └── README.md
 ```

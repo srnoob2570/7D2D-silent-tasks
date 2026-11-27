@@ -1,0 +1,11 @@
+{
+  "conventions": {
+    "versionFile": "SilencioTareas/ModInfo.xml",
+    "changelog": "CHANGELOG.md",
+    "changelogLinks": "inline",
+    "commitStyle": "conventional",
+    "tagPrefix": "v",
+    "branchPrefix": "release/",
+    "githubReleases": true
+  }
+}

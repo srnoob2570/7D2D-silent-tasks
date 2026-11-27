@@ -1,10 +1,7 @@
 # Changelog
 
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
 ## [Unreleased]
-
-### Added
-
-- Mod de cliente que silencia árboles, cofres y estaciones sin cambiar el ruido que atrae a la IA.
-- Silenciado de los clics de crafteo que se reproducen dentro de la cabeza.
-- Lista editable `blocked-sounds.txt` con lista interna de respaldo.
-- Scripts de compilación, instalación y pruebas.
