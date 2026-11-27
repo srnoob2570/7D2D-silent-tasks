@@ -43,9 +43,9 @@ Si el archivo no existe, el DLL usa una lista interna equivalente.
 
 ## Cómo funciona
 
-El mod engancha con Harmony los dos métodos `Audio.Manager.Play` (el de posición y el de entidad). Antes de que el juego cargue el clip, comprueba el nombre del sonido; si está en la lista, omite la reproducción.
+El mod engancha con Harmony los dos métodos `Audio.Manager.Play` (el de posición y el de entidad) y los dos `Audio.Manager.PlayInsidePlayerHead` (sonidos dentro de la cabeza, como los clics de crafteo). Antes de que el juego cargue el clip, comprueba el nombre del sonido; si está en la lista, omite la reproducción.
 
-La señal de ruido para la IA se conserva: el prefijo llama a `Audio.Manager.SignalAI` con el nombre original antes de bloquear el audio. Abrir un cofre o talar un árbol sigue haciendo el mismo ruido para los zombies, solo que tú no lo oyes.
+La señal de ruido para la IA se conserva en `Play`: el prefijo llama a `Audio.Manager.SignalAI` con el nombre original antes de bloquear el audio. Abrir un cofre o talar un árbol sigue haciendo el mismo ruido para los zombies, solo que tú no lo oyes.
 
 Esto también explica por qué un modlet XML no bastaba en un servidor remoto: el servidor envía su propio `sounds.xml` al conectarse y pisa el del cliente. Harmony actúa después de esa configuración, así que funciona con el `sounds.xml` que use el servidor.
 
@@ -101,6 +101,6 @@ GAME_DIR="/ruta/a/7 Days To Die" ./scripts/build.sh
 
 ## Limitaciones
 
-- Solo cubre `Audio.Manager.Play`. Si algún sonido concreto sigue sonando, probablemente pase por `PlayInsidePlayerHead`; se puede añadir un parche para ese caso.
+- Cubre `Audio.Manager.Play` y `PlayInsidePlayerHead`. Los clips de UI que se reproducen directamente con `PlayXUiSound` no usan nombres de `SoundDataNode` y no se pueden filtrar por esta lista.
 - Requiere EAC desactivado en el cliente.
 - Pendiente de probar en una partida real.

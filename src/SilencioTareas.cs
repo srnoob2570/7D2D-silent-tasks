@@ -55,3 +55,21 @@ static class PlayOnEntityPatch
         return false;
     }
 }
+
+[HarmonyPatch(typeof(Audio.Manager), "PlayInsidePlayerHead", new[] { typeof(string), typeof(int), typeof(float), typeof(bool), typeof(bool) })]
+static class PlayInsidePlayerHeadPatch
+{
+    static bool Prefix(string soundGroupName)
+    {
+        return !SoundFilter.IsBlocked(soundGroupName);
+    }
+}
+
+[HarmonyPatch(typeof(Audio.Manager), "PlayInsidePlayerHead", new[] { typeof(string), typeof(int) })]
+static class PlayInsidePlayerHeadLoopPatch
+{
+    static bool Prefix(string soundGroupNameBegin)
+    {
+        return !SoundFilter.IsBlocked(soundGroupNameBegin);
+    }
+}
