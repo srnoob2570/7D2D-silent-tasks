@@ -107,7 +107,7 @@ Necesita un remote `origin` de GitHub, `gh auth login`, Python 3 y un editor de 
 │   └── blocked-sounds.txt
 ├── src/
 │   ├── SilentTasks.cs    # mod, parches Harmony
-│   └── SoundFilter.cs       # lista y normalización de nombres
+│   └── SoundFilter.cs    # lista y normalización de nombres
 ├── scripts/
 │   ├── build.sh
 │   ├── install.sh
