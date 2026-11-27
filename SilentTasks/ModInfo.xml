@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <xml>
-	<Name value="SilencioTareas" />
-	<DisplayName value="Silencio en tareas" />
+	<Name value="SilentTasks" />
+	<DisplayName value="Silent Tasks" />
 	<Description value="Silencia árboles, cofres y estaciones en el cliente. No cambia el ruido que atrae a la IA. Solo cliente; no requiere instalar nada en el servidor." />
 	<Author value="srnoob" />
 	<Version value="1.0.0" />

@@ -1,6 +1,6 @@
 {
   "conventions": {
-    "versionFile": "SilencioTareas/ModInfo.xml",
+    "versionFile": "SilentTasks/ModInfo.xml",
     "changelog": "CHANGELOG.md",
     "changelogLinks": "inline",
     "commitStyle": "conventional",

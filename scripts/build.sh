@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GAME_DIR="${GAME_DIR:-$HOME/.local/share/Steam/steamapps/common/7 Days To Die}"
 MANAGED="$GAME_DIR/7DaysToDie_Data/Managed"
 HARMONY="$GAME_DIR/Mods/0_TFP_Harmony/0Harmony.dll"
-OUT="$ROOT/SilencioTareas/SilencioTareas.dll"
+OUT="$ROOT/SilentTasks/SilentTasks.dll"
 
 for file in \
   "$MANAGED/Assembly-CSharp.dll" \
@@ -29,6 +29,6 @@ mcs -target:library -out:"$OUT" \
   -r:"$MANAGED/UnityEngine.dll" \
   -r:"$MANAGED/netstandard.dll" \
   "$ROOT/src/SoundFilter.cs" \
-  "$ROOT/src/SilencioTareas.cs"
+  "$ROOT/src/SilentTasks.cs"
 
 echo "Compilado: $OUT"

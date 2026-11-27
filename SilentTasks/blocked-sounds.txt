@@ -1,4 +1,4 @@
-# Sonidos que SilencioTareas bloquea.
+# Sonidos que SilentTasks bloquea.
 # Un nombre de SoundDataNode por línea, sin ruta ni extensión.
 # No distingue mayúsculas. Las líneas que empiezan por # se ignoran.
 # Reinicia el juego después de editar este archivo.

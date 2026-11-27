@@ -94,7 +94,7 @@ static class Program
 
     static string TempDir()
     {
-        string dir = Path.Combine(Path.GetTempPath(), "silenciotareas-" + Guid.NewGuid().ToString("N"));
+        string dir = Path.Combine(Path.GetTempPath(), "silenttasks-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(dir);
         return dir;
     }

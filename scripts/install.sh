@@ -3,11 +3,11 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MODS_DIR="${MODS_DIR:-$HOME/.local/share/7DaysToDie/Mods}"
-SOURCE="$ROOT/SilencioTareas"
-TARGET="$MODS_DIR/SilencioTareas"
+SOURCE="$ROOT/SilentTasks"
+TARGET="$MODS_DIR/SilentTasks"
 
-[[ -f "$SOURCE/SilencioTareas.dll" ]] || {
-  echo "Falta SilencioTareas.dll. Ejecuta primero scripts/build.sh." >&2
+[[ -f "$SOURCE/SilentTasks.dll" ]] || {
+  echo "Falta SilentTasks.dll. Ejecuta primero scripts/build.sh." >&2
   exit 1
 }
 

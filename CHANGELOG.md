@@ -14,6 +14,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Lista editable `blocked-sounds.txt` con lista interna de respaldo y scripts de compilación, instalación y pruebas.
 - Wizard interactivo de releases y convenciones del repositorio (2a8b680).
 
+### Changed
+
+- Nombres internos y de instalación normalizados a inglés (`SilentTasks`).
+
 ### Fixed
 
 - Silenciado de los clics de crafteo que se reproducen dentro de la cabeza (4033be7).

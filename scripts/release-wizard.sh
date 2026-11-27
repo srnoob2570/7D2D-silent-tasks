@@ -208,7 +208,7 @@ REPO_ROOT="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel 2>/dev/null || true)
 [[ -n "$REPO_ROOT" ]] || { printf 'No estoy dentro de un repositorio git.\n' >&2; exit 1; }
 cd "$REPO_ROOT"
 
-MOD_FOLDER="SilencioTareas"
+MOD_FOLDER="SilentTasks"
 DIST_DIR="dist"
 VERSION_FILE="$MOD_FOLDER/ModInfo.xml"
 CHANGELOG="CHANGELOG.md"
@@ -412,7 +412,7 @@ PY
 run_wizard() {
 
 TOTAL_STAGES=5
-release_banner "Silencio en tareas"
+release_banner "Silent Tasks"
 
 # ── Stage 1: preflight ────────────────────────────────────────────────────
 stage "Preflight"
@@ -420,7 +420,7 @@ command -v git >/dev/null 2>&1 || die "Falta git."
 command -v gh >/dev/null 2>&1 || die "Falta gh (GitHub CLI)."
 command -v python3 >/dev/null 2>&1 || die "Falta python3."
 [[ -f "$VERSION_FILE" ]] || die "No encuentro $VERSION_FILE."
-[[ -f "$MOD_FOLDER/SilencioTareas.dll" ]] || die "Falta el DLL. Ejecuta scripts/build.sh antes del release."
+[[ -f "$MOD_FOLDER/SilentTasks.dll" ]] || die "Falta el DLL. Ejecuta scripts/build.sh antes del release."
 [[ -f "$MOD_FOLDER/blocked-sounds.txt" ]] || die "No encuentro $MOD_FOLDER/blocked-sounds.txt."
 [[ -f "$CHANGELOG" ]] || die "No encuentro $CHANGELOG."
 [[ -f "$RELEASE_CONFIG" ]] || die "No encuentro $RELEASE_CONFIG."

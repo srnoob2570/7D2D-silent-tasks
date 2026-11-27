@@ -3,7 +3,7 @@ using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
 
-public class SilencioTareasMod : IModApi
+public class SilentTasksMod : IModApi
 {
     public void InitMod(Mod modInstance)
     {
@@ -11,9 +11,9 @@ public class SilencioTareasMod : IModApi
         if (string.IsNullOrEmpty(folder))
             folder = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
 
-        SoundFilter.Load(folder, msg => Log.Out("[SilencioTareas] " + msg));
-        new Harmony("silenciotareas.client").PatchAll();
-        Log.Out("[SilencioTareas] Activo (" + SoundFilter.Count + " sonidos bloqueados).");
+        SoundFilter.Load(folder, msg => Log.Out("[SilentTasks] " + msg));
+        new Harmony("silenttasks.client").PatchAll();
+        Log.Out("[SilentTasks] Activo (" + SoundFilter.Count + " sonidos bloqueados).");
     }
 }
 

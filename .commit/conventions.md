@@ -8,11 +8,11 @@
 
 ## Gotchas
 
-- `ModInfo.xml`, `SilencioTareas.dll` and `blocked-sounds.txt` must stay at the root of `SilencioTareas/`; the game only loads DLLs from that level.
+- `ModInfo.xml`, `SilentTasks.dll` and `blocked-sounds.txt` must stay at the root of `SilentTasks/`; the game only loads DLLs from that level.
 - The default list exists twice: `blocked-sounds.txt` and the `Defaults` constant in `src/SoundFilter.cs`. Keep both in sync.
 - `scripts/install.sh` refuses to replace a real directory; it only manages a symlink.
 - Crafting clicks go through `Audio.Manager.PlayInsidePlayerHead`, not `Play`; patches cover both paths.
-- The release ZIP is `dist/SilencioTareas-vX.Y.Z.zip`; it is not committed and contains the `SilencioTareas/` folder at its root.
+- The release ZIP is `dist/SilentTasks-vX.Y.Z.zip`; it is not committed and contains the `SilentTasks/` folder at its root.
 
 ## Preferences
 
